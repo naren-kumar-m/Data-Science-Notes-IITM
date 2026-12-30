@@ -1,0 +1,2732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naren Study Hub</title>
+
+    <!-- Website Favicons & Social Preview Banner -->
+    <link rel="icon" type="image/svg+xml" href="images/favicons/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicons/apple-touch-icon-180x180.png">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta property="og:title" content="Naren Study Hub">
+    <meta property="og:description" content="Mathematics 2 • Statistics 2 • BDM">
+    <meta property="og:image" content="images/og-banner-dark-1200x630.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="images/og-banner-dark-1200x630.png">
+    <link rel="stylesheet" href="tooplate-titan-style.css">
+    <style>
+        /* Static top navbar logo */
+        .logo-brand-img {
+            height: 40px;
+            width: auto;
+            display: block;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        /* Animated middle hero logo: expanded size, no white background */
+        .hero-animated-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin-bottom: 1.5rem;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            animation: slideInUp 1s ease-out both;
+        }
+
+        .hero-animated-logo img {
+            width: 460px;
+            max-width: 90vw;
+            height: auto;
+            display: block;
+            filter: invert(1) hue-rotate(180deg);
+        }
+
+        /* Auto-Hiding Page Load Banner */
+        .nb-wrapper {
+            position: fixed;
+            bottom: 16px;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .nb-banner {
+            pointer-events: auto;
+            position: relative;
+            overflow: hidden;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #e11d48;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            width: auto;
+            max-width: calc(100% - 32px);
+            border-radius: 12px;
+            padding: 14px 20px;
+        }
+
+        .nb-banner.is-visible {
+            display: flex;
+            animation: bannerEnter 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .nb-banner.is-hiding {
+            animation: bannerExit 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes bannerEnter {
+            0% { opacity: 0; transform: translateX(-60px) skewX(-16deg); }
+            70% { opacity: 1; transform: translateX(6px) skewX(3deg); }
+            100% { opacity: 1; transform: translateX(0) skewX(0deg); }
+        }
+
+        @keyframes bannerExit {
+            0% { opacity: 1; transform: translateX(0) skewX(0deg); }
+            100% { opacity: 0; transform: translateX(60px) skewX(16deg); }
+        }
+
+        .nb-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: currentColor;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: nbSpin 0.9s linear infinite;
+        }
+
+        @keyframes nbSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .nb-close {
+            background: transparent;
+            border: none;
+            color: inherit;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0.75;
+            padding: 0 4px;
+            margin-left: 6px;
+        }
+
+        .nb-close:hover {
+            opacity: 1;
+        }
+
+        .nb-progress {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 4px;
+            background-color: #fecdd3;
+            transform-origin: left;
+            animation: nbProgress 5s linear forwards;
+        }
+
+        @keyframes nbProgress {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
+        }
+
+        /* Warning strip attached directly under the navbar */
+        .mobile-nav {
+            z-index: 1002;
+        }
+
+        .warning-strip {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            z-index: 998;
+            padding: 5px 0;
+            background: repeating-linear-gradient(
+                45deg,
+                #ffd000 0px,
+                #ffd000 18px,
+                #111111 18px,
+                #111111 36px
+            );
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transition: opacity 0.6s ease;
+        }
+
+        .warning-strip.warning-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .warning-inner {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            padding: 7px 0;
+            overflow: hidden;
+        }
+
+        .warning-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+            animation: warning-scroll-ltr 28s linear infinite;
+        }
+
+        .warning-item {
+            flex-shrink: 0;
+            white-space: nowrap;
+            padding-right: 12rem;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            color: #0a0a0f;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes warning-scroll-ltr {
+            0% {
+                transform: translateX(-50%);
+            }
+            100% {
+                transform: translateX(0%);
+            }
+        }
+
+        /* Built-in page viewer pinned directly below the fixed top navbar */
+        .page-viewer {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 76px;
+            height: calc(100vh - 76px);
+            z-index: 999;
+            background: #ffffff;
+        }
+
+        .page-viewer.open {
+            display: block;
+        }
+
+        .page-viewer iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* Week cards matching Titan Folio glass style */
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .week-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 1.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .week-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-blue);
+            background: rgba(118, 169, 250, 0.12);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 25px var(--accent-glow);
+        }
+
+        .week-badge {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(118, 169, 250, 0.18);
+            border: 1px solid rgba(118, 169, 250, 0.35);
+            color: var(--accent-blue);
+            margin-bottom: 0.9rem;
+        }
+
+        .week-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+        }
+
+        .week-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.1rem;
+        }
+
+        .week-open {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .week-card:focus {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        /* Full-width Visualization Button spanning the entire grid width */
+        .viz-card {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, rgba(118, 169, 250, 0.14), rgba(255, 255, 255, 0.06));
+            border-color: rgba(118, 169, 250, 0.35);
+        }
+
+        .viz-card h3 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+        }
+
+        /* Bottom Statistics 1 PDF Notes row (below BDM cards, above footer) */
+        .stats1-resources-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1rem 1.75rem;
+            margin-top: 3.5rem;
+            font-family: inherit;
+        }
+
+        .stats1-resources-label {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .stats1-resources-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .stats1-resource-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.4rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(118, 169, 250, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .stats1-resource-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+            background: rgba(118, 169, 250, 0.16);
+            color: var(--text-primary);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), 0 0 18px var(--accent-glow);
+        }
+
+        .stats1-resource-btn:focus {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        footer {
+            padding-bottom: 6rem;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            text-align: center;
+        }
+
+        /* Study Hub Footer Feedback Block */
+        .studyhub-feedback-wrap {
+            width: 100%;
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .studyhub-feedback-box {
+            display: inline-flex;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 4px 0px;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-style: normal;
+            text-transform: none;
+            letter-spacing: 1px;
+            line-height: 1.7;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            background: rgba(255, 255, 255, 0.00);
+            border: 0px solid rgba(118, 169, 250, 0.35);
+            border-radius: 50px;
+            padding: 11px 40px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), 0 0 3px rgba(118, 169, 250, 0.20);
+        }
+
+        .studyhub-feedback-msg {
+            color: rgba(203, 213, 225, 0.94);
+            font-size: 16px;
+            font-weight: 300;
+            text-shadow: 0 0 4px rgba(118, 169, 250, 0.61);
+        }
+
+        .studyhub-feedback-sep {
+            color: rgba(203, 213, 225, 0.45);
+            font-size: 16px;
+        }
+
+        .studyhub-feedback-email {
+            color: #76a9fa;
+            font-size: 16px;
+            font-weight: 400;
+            text-shadow: 0 0 4px rgba(118, 169, 250, 0.61);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .studyhub-feedback-email:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .studyhub-wave-char {
+            display: inline-block;
+            animation: sh-wave 4s ease-out 5s infinite both;
+        }
+
+        @keyframes sh-wave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6.8px); }
+        }
+
+        /* =====================================================================
+           SEASONAL WINTER SNOW THEME (Auto-active Dec 1 – Jan 31 ONLY)
+           Scoped strictly under html.winter-season so it vanishes automatically
+           once winter ends, leaving zero visual trace on the default site.
+           ===================================================================== */
+        html.winter-season {
+            --accent-blue: #93d5ff;
+            --accent-glow: rgba(147, 213, 255, 0.34);
+        }
+
+        html.winter-season body {
+            background:
+                radial-gradient(ellipse 110% 60% at 50% 0%, rgba(147, 213, 255, 0.14), rgba(10, 18, 36, 0.35) 55%, transparent 100%),
+                radial-gradient(circle at 82% 28%, rgba(186, 230, 253, 0.08), transparent 42%),
+                radial-gradient(circle at 15% 65%, rgba(125, 211, 252, 0.07), transparent 48%),
+                linear-gradient(180deg, #070e1c 0%, #091324 38%, #0a101d 100%);
+            background-attachment: fixed;
+        }
+
+        html.winter-season #navbar {
+            background: rgba(10, 20, 38, 0.78);
+            border-bottom: 1px solid rgba(186, 230, 253, 0.28);
+            box-shadow: 0 6px 26px rgba(12, 24, 48, 0.55), inset 0 1px 0 rgba(240, 249, 255, 0.38);
+        }
+
+        html.winter-season .hero {
+            background:
+                radial-gradient(ellipse 85% 55% at 50% 12%, rgba(186, 230, 253, 0.16), transparent 68%),
+                radial-gradient(ellipse 55% 40% at 22% 72%, rgba(56, 189, 248, 0.10), transparent 65%),
+                radial-gradient(ellipse 50% 35% at 80% 65%, rgba(224, 242, 254, 0.09), transparent 62%);
+        }
+
+        html.winter-season .subtitle {
+            color: #e0f2fe;
+            text-shadow: 0 0 18px rgba(147, 213, 255, 0.42);
+        }
+
+        /* Frosty snow-capped cards */
+        html.winter-season .week-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(165deg, rgba(224, 242, 254, 0.11) 0%, rgba(15, 29, 54, 0.52) 48%, rgba(12, 23, 44, 0.62) 100%);
+            border-color: rgba(186, 230, 253, 0.26);
+            box-shadow: 0 10px 28px rgba(2, 8, 22, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        }
+
+        html.winter-season .week-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -4%;
+            right: -4%;
+            height: 9px;
+            background: radial-gradient(ellipse 26% 100% at 14% 0%, rgba(255, 255, 255, 0.58) 0%, rgba(224, 242, 254, 0.18) 55%, transparent 100%),
+                        radial-gradient(ellipse 22% 100% at 48% 0%, rgba(240, 249, 255, 0.52) 0%, rgba(186, 230, 253, 0.16) 58%, transparent 100%),
+                        radial-gradient(ellipse 28% 100% at 84% 0%, rgba(255, 255, 255, 0.54) 0%, rgba(224, 242, 254, 0.16) 56%, transparent 100%);
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        html.winter-season .week-card:hover {
+            border-color: rgba(186, 230, 253, 0.72);
+            background: linear-gradient(165deg, rgba(186, 230, 253, 0.20) 0%, rgba(18, 38, 68, 0.64) 100%);
+            box-shadow: 0 18px 42px rgba(2, 8, 22, 0.50), 0 0 28px rgba(147, 213, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+        }
+
+        html.winter-season .week-badge {
+            background: rgba(186, 230, 253, 0.16);
+            border-color: rgba(224, 242, 254, 0.42);
+            color: #bae6fd;
+        }
+
+        html.winter-season .viz-card {
+            background: linear-gradient(135deg, rgba(186, 230, 253, 0.18), rgba(240, 249, 255, 0.08));
+            border-color: rgba(224, 242, 254, 0.42);
+        }
+
+        html.winter-season .cta-primary {
+            background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 52%, #38bdf8 100%);
+            color: #082038;
+            box-shadow: 0 8px 26px rgba(125, 211, 252, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        html.winter-season .cta-secondary,
+        html.winter-season .stats1-resource-btn {
+            border-color: rgba(186, 230, 253, 0.42);
+            background: rgba(224, 242, 254, 0.10);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        html.winter-season .cta-secondary:hover,
+        html.winter-season .stats1-resource-btn:hover {
+            border-color: #bae6fd;
+            background: rgba(186, 230, 253, 0.22);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 0 22px rgba(147, 213, 255, 0.34);
+        }
+
+        /* Mild Full-Screen Snowfall Overlay Canvas */
+        #winter-snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 990;
+            pointer-events: none;
+            display: block;
+        }
+
+        /* Santa & Reindeer Flyby Stage (Every 1 Minute) */
+        #winter-santa-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 995;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .winter-santa-rig {
+            position: fixed;
+            top: 16vh;
+            left: -420px;
+            width: 340px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+            will-change: transform, opacity;
+            opacity: 0;
+            filter: drop-shadow(0 6px 16px rgba(186, 230, 253, 0.32));
+        }
+
+        .winter-santa-rig.is-flying {
+            opacity: 1;
+            animation: winterSantaFly 11.5s cubic-bezier(0.32, 0.02, 0.68, 0.98) forwards;
+        }
+
+        @keyframes winterSantaFly {
+            0%   { transform: translate3d(0, 12px, 0) rotate(-3deg) scale(0.94); opacity: 0; }
+            6%   { opacity: 1; }
+            25%  { transform: translate3d(calc(32vw + 120px), -18px, 0) rotate(2deg) scale(1); }
+            50%  { transform: translate3d(calc(58vw + 240px), 10px, 0) rotate(-2deg) scale(1.03); }
+            75%  { transform: translate3d(calc(84vw + 340px), -22px, 0) rotate(3deg) scale(1); }
+            94%  { opacity: 1; }
+            100% { transform: translate3d(calc(100vw + 560px), 6px, 0) rotate(-2deg) scale(0.95); opacity: 0; }
+        }
+
+        .winter-hohoho {
+            margin-bottom: 2px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #fef3c7;
+            background: rgba(185, 28, 28, 0.88);
+            border: 1px solid rgba(254, 240, 138, 0.65);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            white-space: nowrap;
+            animation: winterBadgeBob 1.3s ease-in-out infinite alternate;
+        }
+
+        @keyframes winterBadgeBob {
+            from { transform: translateY(0px) rotate(-2deg); }
+            to   { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        .rudolph-nose {
+            animation: rudolphGlow 0.9s ease-in-out infinite alternate;
+        }
+
+        @keyframes rudolphGlow {
+            from { opacity: 0.72; filter: drop-shadow(0 0 3px #ef4444); }
+            to   { opacity: 1;    filter: drop-shadow(0 0 9px #ff3b3b); }
+        }
+
+        .reindeer-leg-a {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: reindeerGallopA 0.42s ease-in-out infinite alternate;
+        }
+
+        .reindeer-leg-b {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: reindeerGallopB 0.42s ease-in-out infinite alternate;
+        }
+
+        @keyframes reindeerGallopA {
+            from { transform: rotate(-18deg); }
+            to   { transform: rotate(22deg); }
+        }
+
+        @keyframes reindeerGallopB {
+            from { transform: rotate(20deg); }
+            to   { transform: rotate(-16deg); }
+        }
+
+        .santa-arm {
+            transform-box: fill-box;
+            transform-origin: bottom left;
+            animation: santaWave 0.65s ease-in-out infinite alternate;
+        }
+
+        @keyframes santaWave {
+            from { transform: rotate(-14deg); }
+            to   { transform: rotate(18deg); }
+        }
+
+        .winter-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 994;
+            font-size: 13px;
+            line-height: 1;
+            user-select: none;
+            animation: winterSparkleFade 1.55s ease-out forwards;
+        }
+
+        @keyframes winterSparkleFade {
+            0%   { opacity: 0.95; transform: translate(0, 0) scale(1) rotate(0deg); }
+            100% { opacity: 0;    transform: translate(-18px, 34px) scale(0.35) rotate(120deg); }
+        }
+
+        /* Pause decorative winter overlays cleanly when viewing a study page iframe */
+        body.winter-viewer-open #winter-snow-canvas,
+        body.winter-viewer-open #winter-santa-stage,
+        body.winter-viewer-open .winter-sparkle {
+            opacity: 0 !important;
+            transition: opacity 0.25s ease;
+        }
+
+        @media (max-width: 640px) {
+            .winter-santa-rig {
+                width: 245px;
+                top: 19vh;
+            }
+            .winter-hohoho {
+                font-size: 10px;
+                padding: 2px 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .winter-santa-rig.is-flying {
+                animation-duration: 18s;
+            }
+        }
+    </style>
+<!--
+
+Tooplate 2147 Titan Folio
+
+https://www.tooplate.com/view/2147-titan-folio
+
+Free HTML CSS Template
+
+-->
+</head>
+<body>
+    <!-- Auto-Hiding Page Load Banner -->
+    <div class="nb-wrapper">
+        <div id="pageLoadBanner" class="nb-banner" role="status" aria-live="polite">
+            <span class="nb-spinner" aria-hidden="true"></span>
+            <span>Some page will take 5-10 seconds to load completely </span>
+            <button class="nb-close" id="nbCloseBtn" aria-label="Dismiss">&times;</button>
+            <div class="nb-progress"></div>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo" aria-label="Study Hub Home">
+                <img src="images/svg/study-hub-logo-dark.svg" alt="Study Hub" class="logo-brand-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#math2">Mathematics 2</a></li>
+                <li><a href="#stats2">Statistics 2</a></li>
+                <li><a href="#bdm">BDM</a></li>
+            </ul>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#math2">Mathematics 2</a></li>
+                <li><a href="#stats2">Statistics 2</a></li>
+                <li><a href="#bdm">BDM</a></li>
+            </ul>
+        </div>
+        <!-- 20-second Left-to-Right Warning Strip -->
+        <div id="warning-strip" class="warning-strip" role="status" aria-live="polite">
+            <div class="warning-inner">
+                <div class="warning-track">
+                    <span class="warning-item">⚠️ This is not official IITM Notes, These notes are created with help of AI</span>
+                    <span class="warning-item">⚠️ This is not official IITM Notes, These notes are created with help of AI</span>
+                    <span class="warning-item">⚠️ This is not official IITM Notes, These notes are created with help of AI</span>
+                    <span class="warning-item">⚠️ This is not official IITM Notes, These notes are created with help of AI</span>
+                    <span class="warning-item" aria-hidden="true">⚠️ This is not official IITM Notes, These notes are created with help of AI</span>
+                    <span class="warning-item" aria-hidden="true">⚠️ This is not official IITM Notes, These notes are created with help of AI</span>
+                    <span class="warning-item" aria-hidden="true">⚠️ This is not official IITM Notes, These notes are created with help of AI</span>
+                    <span class="warning-item" aria-hidden="true">⚠️ This is not official IITM Notes, These notes are created with help of AI</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-screen viewer that keeps the top navbar visible on every week page -->
+    <div id="page-viewer" class="page-viewer" aria-hidden="true">
+        <iframe id="page-frame" title="Study Notes Viewer"></iframe>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-bg-animation">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+            <div class="geo-shape geo-1"></div>
+            <div class="geo-shape geo-2"></div>
+            <div class="particles">
+                <span class="particle"></span>
+                <span class="particle"></span>
+                <span class="particle"></span>
+                <span class="particle"></span>
+                <span class="particle"></span>
+                <span class="particle"></span>
+                <span class="particle"></span>
+                <span class="particle"></span>
+                <span class="particle"></span>
+                <span class="particle"></span>
+            </div>
+        </div>
+        <div class="hero-content">
+            <!-- Animated Middle Logo in the Hero Title Spot -->
+            <div class="hero-animated-logo" role="heading" aria-level="1" aria-label="Study Hub">
+                <img src="images/study-hub-magnetic-dock-light.svg" alt="Study Hub">
+            </div>
+            <p class="subtitle">Mathematics 2 • Statistics 2 • BDM</p>
+            <div class="cta-buttons">
+                <a href="#math2" class="cta-primary">Mathematics 2</a>
+                <a href="#stats2" class="cta-secondary">Statistics 2</a>
+                <a href="#bdm" class="cta-secondary">BDM</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MATHEMATICS 2 -->
+    <section id="math2" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mathematics 2</h2>
+            </div>
+
+            <div class="weeks-grid">
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-1.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 1</h3><p>Open Week 1 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-2.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 2</h3><p>Open Week 2 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-3.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 3</h3><p>Open Week 3 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-4.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 4</h3><p>Open Week 4 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-5.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 5</h3><p>Open Week 5 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-6.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 6</h3><p>Open Week 6 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-7.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 7</h3><p>Open Week 7 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-8.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 8</h3><p>Open Week 8 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-9.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 9</h3><p>Open Week 9 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-10.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 10</h3><p>Open Week 10 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-11.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 11</h3><p>Open Week 11 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Mathematics%202/m2-week-12.html">
+                    <div><span class="week-badge">Mathematics 2</span><h3>Week 12</h3><p>Open Week 12 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+
+                <!-- Full-width Mathematics 2 Visualization Button -->
+                <a class="week-card viz-card" href="Pages/Mathematics%202/m2-isualization.html">
+                    <h3>Visualization</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS 2 -->
+    <section id="stats2" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Statistics 2</h2>
+            </div>
+
+            <div class="weeks-grid">
+                <a class="week-card" href="Pages/Statistics%202/s2-week-1.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 1</h3><p>Open Week 1 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-2.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 2</h3><p>Open Week 2 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-3.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 3</h3><p>Open Week 3 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-4.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 4</h3><p>Open Week 4 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-5.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 5</h3><p>Open Week 5 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-6.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 6</h3><p>Open Week 6 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-7.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 7</h3><p>Open Week 7 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-8.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 8</h3><p>Open Week 8 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-9.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 9</h3><p>Open Week 9 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-10.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 10</h3><p>Open Week 10 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-11.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 11</h3><p>Open Week 11 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/Statistics%202/s2-week-12.html">
+                    <div><span class="week-badge">Statistics 2</span><h3>Week 12</h3><p>Open Week 12 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+
+                <!-- Full-width Statistics 2 Visualization Button -->
+                <a class="week-card viz-card" href="Pages/Statistics%202/s2-visualization.html">
+                    <h3>Visualization</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BDM -->
+    <section id="bdm" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">BDM</h2>
+            </div>
+
+            <div class="weeks-grid">
+                <a class="week-card" href="Pages/BDM/bdm-week-1.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 1</h3><p>Open Week 1 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-2.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 2</h3><p>Open Week 2 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-3.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 3</h3><p>Open Week 3 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-4.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 4</h3><p>Open Week 4 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-5.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 5</h3><p>Open Week 5 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-6.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 6</h3><p>Open Week 6 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-7.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 7</h3><p>Open Week 7 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-8.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 8</h3><p>Open Week 8 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-9.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 9</h3><p>Open Week 9 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-10.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 10</h3><p>Open Week 10 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-11.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 11</h3><p>Open Week 11 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+                <a class="week-card" href="Pages/BDM/bdm-week-12.html">
+                    <div><span class="week-badge">BDM</span><h3>Week 12</h3><p>Open Week 12 notes</p></div>
+                    <span class="week-open">Open Page →</span>
+                </a>
+            </div>
+
+            <!-- Statistics 1 Notes (PDF) External Links -->
+            <div class="stats1-resources-bar">
+                <span class="stats1-resources-label">Statistics 1 Notes (PDF) : </span>
+                <div class="stats1-resources-actions">
+                    <a class="stats1-resource-btn"
+                       href="https://discourse.onlinedegree.iitm.ac.in/t/statistics-1-my-notes/216210"
+                       target="_blank"
+                       rel="noopener noreferrer">Discourse Link (IITM)</a>
+                    <a class="stats1-resource-btn"
+                       href="https://drive.google.com/file/d/1mo1FuaChBz7MRz3cKSmEGM91YbWnpUN2/view?usp=sharing"
+                       target="_blank"
+                       rel="noopener noreferrer">Direct Link</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keeps tooplate-titan-script.js running cleanly without errors -->
+    <div class="timeline-container" style="display: none;">
+        <div class="timeline-progress"></div>
+    </div>
+
+    <footer>
+        <div class="footer-bottom">
+            <!-- Study Hub Footer Feedback Label -->
+            <div class="studyhub-feedback-wrap">
+                <div class="studyhub-feedback-box">
+                    <span class="studyhub-feedback-msg">✉️ Let me know your feedback</span>
+                    <a class="studyhub-feedback-email" href="mailto:26ds1000033@ds.study.iitm.ac.in"><span class="studyhub-wave-char" style="animation-delay:0.000s">2</span><span class="studyhub-wave-char" style="animation-delay:0.045s">6</span><span class="studyhub-wave-char" style="animation-delay:0.090s">d</span><span class="studyhub-wave-char" style="animation-delay:0.135s">s</span><span class="studyhub-wave-char" style="animation-delay:0.180s">1</span><span class="studyhub-wave-char" style="animation-delay:0.225s">0</span><span class="studyhub-wave-char" style="animation-delay:0.270s">0</span><span class="studyhub-wave-char" style="animation-delay:0.315s">0</span><span class="studyhub-wave-char" style="animation-delay:0.360s">0</span><span class="studyhub-wave-char" style="animation-delay:0.405s">3</span><span class="studyhub-wave-char" style="animation-delay:0.450s">3</span><span class="studyhub-wave-char" style="animation-delay:0.495s">@</span><span class="studyhub-wave-char" style="animation-delay:0.540s">d</span><span class="studyhub-wave-char" style="animation-delay:0.585s">s</span><span class="studyhub-wave-char" style="animation-delay:0.630s">.</span><span class="studyhub-wave-char" style="animation-delay:0.675s">s</span><span class="studyhub-wave-char" style="animation-delay:0.720s">t</span><span class="studyhub-wave-char" style="animation-delay:0.765s">u</span><span class="studyhub-wave-char" style="animation-delay:0.810s">d</span><span class="studyhub-wave-char" style="animation-delay:0.855s">y</span><span class="studyhub-wave-char" style="animation-delay:0.900s">.</span><span class="studyhub-wave-char" style="animation-delay:0.945s">i</span><span class="studyhub-wave-char" style="animation-delay:0.990s">i</span><span class="studyhub-wave-char" style="animation-delay:1.035s">t</span><span class="studyhub-wave-char" style="animation-delay:1.080s">m</span><span class="studyhub-wave-char" style="animation-delay:1.125s">.</span><span class="studyhub-wave-char" style="animation-delay:1.170s">a</span><span class="studyhub-wave-char" style="animation-delay:1.215s">c</span><span class="studyhub-wave-char" style="animation-delay:1.260s">.</span><span class="studyhub-wave-char" style="animation-delay:1.305s">i</span><span class="studyhub-wave-char" style="animation-delay:1.350s">n</span></a>
+                </div>
+            </div>
+
+            <p class="footer-copyright">
+                © 2026 Study Hub.
+            </p>
+        </div>
+    </footer>
+
+    <script src="tooplate-titan-script.js"></script>
+
+    <!-- Auto-Hiding Page Load Banner Controller -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var banner = document.getElementById('pageLoadBanner');
+            if (!banner) return;
+
+            var isHidden = false;
+            var hideBanner = function () {
+                if (isHidden) return;
+                isHidden = true;
+                clearTimeout(autoHideTimer);
+                banner.classList.add('is-hiding');
+                setTimeout(function () {
+                    banner.style.display = 'none';
+                }, 500);
+            };
+
+            // Show banner immediately on page load
+            banner.classList.add('is-visible');
+
+            // Automatically hide after 5 seconds
+            var autoHideTimer = setTimeout(hideBanner, 5000);
+            var closeBtn = document.getElementById('nbCloseBtn');
+            if (closeBtn) closeBtn.addEventListener('click', hideBanner);
+        });
+    </script>
+
+    <!-- Auto-hide Warning Strip after 20 seconds -->
+    <script>
+        (function () {
+            const strip = document.getElementById('warning-strip');
+            if (!strip) return;
+            setTimeout(function () {
+                strip.classList.add('warning-hidden');
+                setTimeout(function () {
+                    strip.style.display = 'none';
+                }, 650);
+            }, 20000);
+        })();
+    </script>
+
+    <!-- Sticky Top Bar Page Viewer Controller -->
+    <script>
+        (function () {
+            const navbar = document.getElementById('navbar');
+            const viewer = document.getElementById('page-viewer');
+            const frame = document.getElementById('page-frame');
+            const warningStrip = document.getElementById('warning-strip');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            let viewerOpen = false;
+
+            function syncViewerOffset() {
+                if (!navbar || !viewer) return;
+                const navHeight = navbar.offsetHeight;
+                viewer.style.top = navHeight + 'px';
+                viewer.style.height = 'calc(100vh - ' + navHeight + 'px)';
+            }
+
+            function isSafePagePath(path) {
+                return typeof path === 'string' &&
+                    path.startsWith('Pages/') &&
+                    !path.includes('..') &&
+                    !path.includes('://');
+            }
+
+            function highlightSubjectNav(pagePath) {
+                let targetHref = '#home';
+                if (pagePath.indexOf('Mathematics') !== -1) targetHref = '#math2';
+                else if (pagePath.indexOf('Statistics') !== -1) targetHref = '#stats2';
+                else if (pagePath.indexOf('BDM') !== -1) targetHref = '#bdm';
+
+                document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(function (link) {
+                    if (link.getAttribute('href') === targetHref) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            function openPage(pagePath) {
+                if (!isSafePagePath(pagePath)) return;
+                syncViewerOffset();
+                frame.src = pagePath;
+                viewer.classList.add('open');
+                viewer.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                navbar.classList.add('scrolled');
+                viewerOpen = true;
+
+                if (warningStrip) {
+                    warningStrip.style.display = 'none';
+                }
+
+                const puppyCanvas = document.getElementById('puppy-overlay-canvas');
+                if (puppyCanvas) {
+                    puppyCanvas.style.display = 'none';
+                }
+
+                highlightSubjectNav(pagePath);
+            }
+
+            function closePage(scrollTargetSelector) {
+                if (!viewerOpen) return;
+                viewer.classList.remove('open');
+                viewer.setAttribute('aria-hidden', 'true');
+                frame.src = 'about:blank';
+                document.body.style.overflow = '';
+                viewerOpen = false;
+
+                if (window.scrollY <= 100) {
+                    navbar.classList.remove('scrolled');
+                }
+
+                const puppyCanvas = document.getElementById('puppy-overlay-canvas');
+                if (puppyCanvas) {
+                    puppyCanvas.style.display = 'block';
+                }
+
+                if (scrollTargetSelector) {
+                    const targetEl = document.querySelector(scrollTargetSelector);
+                    if (targetEl) {
+                        requestAnimationFrame(function () {
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        });
+                    }
+                }
+            }
+
+            function handleHash() {
+                const hash = window.location.hash || '';
+                if (hash.startsWith('#page=')) {
+                    const decoded = decodeURIComponent(hash.slice(6));
+                    if (isSafePagePath(decoded)) {
+                        openPage(decoded);
+                        return;
+                    }
+                }
+                if (viewerOpen) {
+                    closePage(hash && hash !== '#' ? hash : null);
+                }
+            }
+
+            // Open week cards and visualization cards inside the sticky-navbar viewer on normal click
+            document.querySelectorAll('.week-card').forEach(function (card) {
+                card.addEventListener('click', function (e) {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                        return;
+                    }
+                    const href = this.getAttribute('href');
+                    if (!isSafePagePath(href)) return;
+                    e.preventDefault();
+                    window.location.hash = 'page=' + encodeURIComponent(href);
+                });
+            });
+
+            // Clicking Home, Study Hub logo, or any subject closes the viewer and navigates there
+            document.querySelectorAll('.nav-links a, .mobile-nav a, .logo').forEach(function (navLink) {
+                navLink.addEventListener('click', function () {
+                    const targetHref = this.getAttribute('href') || '#home';
+                    if (mobileMenuBtn && mobileNav) {
+                        mobileMenuBtn.classList.remove('active');
+                        mobileNav.classList.remove('active');
+                    }
+                    if (viewerOpen) {
+                        closePage(targetHref);
+                        if (window.location.hash !== targetHref) {
+                            window.location.hash = targetHref;
+                        }
+                    }
+                });
+            });
+
+            window.addEventListener('hashchange', handleHash);
+            window.addEventListener('resize', syncViewerOffset);
+
+            if (typeof ResizeObserver !== 'undefined' && navbar) {
+                new ResizeObserver(syncViewerOffset).observe(navbar);
+            }
+
+            window.addEventListener('load', function () {
+                syncViewerOffset();
+                handleHash();
+            });
+        })();
+    </script>
+
+    <!-- Playful Puppies Autonomous AI Overlay -->
+    <canvas id="puppy-overlay-canvas" aria-hidden="true" style="position:fixed;bottom:0;left:0;width:100%;height:160px;z-index:9999;pointer-events:none;display:block;"></canvas>
+    <script>
+    (function () {
+                'use strict';
+
+                const canvas = document.getElementById('puppy-overlay-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+
+                // Logical dimensions for the 160px bottom strip
+                let width = window.innerWidth;
+                const HEIGHT = 160;
+                const GROUND_Y = 142;
+
+                function resizeCanvas() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    width = window.innerWidth;
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(HEIGHT * dpr);
+                    canvas.style.width = width + 'px';
+                    canvas.style.height = HEIGHT + 'px';
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+
+                const rand = (min, max) => Math.random() * (max - min) + min;
+                const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+                // -----------------------------------------------------------------
+                // ACTIVITY METADATA (All 6 Activities)
+                // -----------------------------------------------------------------
+                const ACTIVITIES = {
+                    roam: {
+                        id: 'roam',
+                        icon: '🐾',
+                        title: 'Free Roam & Explore',
+                        desc: 'Sunny and Spot wander, sniff the ground, sit and pant, or glance at each other.'
+                    },
+                    ball: {
+                        id: 'ball',
+                        icon: '⚽',
+                        title: 'Ball Chase & Kick',
+                        desc: 'A bouncy red-and-yellow striped ball drops in! Both puppies chase and kick it.'
+                    },
+                    play: {
+                        id: 'play',
+                        icon: '💕',
+                        title: 'Play Together (Tumble & Pounce)',
+                        desc: 'Puppies meet up for playful pounce hops, excited spins, hearts, and sparkles.'
+                    },
+                    zoomies: {
+                        id: 'zoomies',
+                        icon: '⚡',
+                        title: 'Zoomies!',
+                        desc: 'High-speed joyful sprinting across the bottom edge with dust clouds and motion trails!'
+                    },
+                    butterfly: {
+                        id: 'butterfly',
+                        icon: '🦋',
+                        title: 'Butterfly Chase',
+                        desc: 'A colorful butterfly flutters past in a sine wave while the puppies leap to catch it.'
+                    },
+                    nap: {
+                        id: 'nap',
+                        icon: '💤',
+                        title: 'Nap Time (Cozy Snooze)',
+                        desc: 'Puppies curl up close together with gentle breathing and floating Zzz bubbles.'
+                    }
+                };
+
+                // -----------------------------------------------------------------
+                // PARTICLE & SPEECH BUBBLE SYSTEM
+                // -----------------------------------------------------------------
+                const particles = [];
+                const bubbles = [];
+
+                function spawnParticle(x, y, type, extraColor) {
+                    if (type === 'heart') {
+                        particles.push({
+                            type: 'heart',
+                            x: x + rand(-10, 10),
+                            y: y + rand(-6, 4),
+                            vx: rand(-18, 18),
+                            vy: rand(-52, -28),
+                            size: rand(6, 10),
+                            alpha: 1,
+                            life: 0,
+                            maxLife: rand(0.9, 1.4),
+                            color: Math.random() > 0.4 ? '#fb7185' : '#f43f5e'
+                        });
+                    } else if (type === 'sparkle') {
+                        particles.push({
+                            type: 'sparkle',
+                            x: x + rand(-14, 14),
+                            y: y + rand(-12, 8),
+                            vx: rand(-30, 30),
+                            vy: rand(-48, -16),
+                            size: rand(3.5, 6.5),
+                            alpha: 1,
+                            life: 0,
+                            maxLife: rand(0.5, 0.9),
+                            color: extraColor || (Math.random() > 0.5 ? '#fbbf24' : '#38bdf8')
+                        });
+                    } else if (type === 'dust') {
+                        particles.push({
+                            type: 'dust',
+                            x: x + rand(-6, 6),
+                            y: GROUND_Y - rand(1, 5),
+                            vx: rand(-24, 24),
+                            vy: rand(-20, -6),
+                            size: rand(3.5, 6.5),
+                            alpha: 0.55,
+                            life: 0,
+                            maxLife: rand(0.35, 0.65),
+                            color: '#cbd5e1'
+                        });
+                    } else if (type === 'zzz') {
+                        particles.push({
+                            type: 'zzz',
+                            x: x + rand(-5, 5),
+                            y: y + rand(-4, 2),
+                            vx: rand(8, 18),
+                            vy: rand(-28, -16),
+                            size: rand(10, 14),
+                            alpha: 0.92,
+                            life: 0,
+                            maxLife: rand(1.4, 2.0),
+                            color: '#6366f1',
+                            text: Math.random() > 0.45 ? 'z' : 'Z'
+                        });
+                    } else if (type === 'trail') {
+                        const palette = ['#f59e0b', '#fb7185', '#38bdf8', '#a855f7', '#10b981'];
+                        particles.push({
+                            type: 'trail',
+                            x: x,
+                            y: y + rand(-8, 6),
+                            vx: rand(-10, 10),
+                            vy: rand(-8, 8),
+                            size: rand(4, 7.5),
+                            alpha: 0.65,
+                            life: 0,
+                            maxLife: rand(0.28, 0.48),
+                            color: extraColor || palette[Math.floor(Math.random() * palette.length)]
+                        });
+                    }
+                }
+
+                function spawnBubble(puppy, text) {
+                    if (bubbles.some(b => b.puppy === puppy && b.life < 0.75)) return;
+                    bubbles.push({
+                        puppy,
+                        text,
+                        life: 0,
+                        maxLife: 1.4,
+                        offsetY: -56
+                    });
+                }
+
+                // -----------------------------------------------------------------
+                // BOUNCY RED & YELLOW STRIPED BALL
+                // -----------------------------------------------------------------
+                const ball = {
+                    x: Math.max(120, width * 0.5),
+                    y: GROUND_Y - 12,
+                    vx: 0,
+                    vy: 0,
+                    radius: 11.5,
+                    angle: 0,
+                    gravity: 640,
+                    bounce: 0.68,
+                    friction: 0.985,
+                    visible: false,
+                    kickCooldown: 0,
+
+                    toss(targetX) {
+                        const startX = clamp(targetX ?? rand(80, width - 80), 40, width - 40);
+                        this.x = startX;
+                        this.y = 20;
+                        this.vx = rand(-190, 190);
+                        if (Math.abs(this.vx) < 65) this.vx = this.vx < 0 ? -95 : 95;
+                        this.vy = rand(-85, -25);
+                        this.visible = true;
+                        spawnParticle(this.x, this.y, 'sparkle');
+                    },
+
+                    kick(dirX, power = 1) {
+                        if (this.kickCooldown > 0) return;
+                        this.vx = dirX * rand(180, 275) * power;
+                        this.vy = -rand(170, 260) * power;
+                        this.kickCooldown = 0.25;
+                        spawnParticle(this.x, this.y, 'sparkle');
+                    },
+
+                    update(dt) {
+                        if (!this.visible) return;
+                        if (this.kickCooldown > 0) this.kickCooldown -= dt;
+
+                        this.vy += this.gravity * dt;
+                        this.x += this.vx * dt;
+                        this.y += this.vy * dt;
+
+                        if (this.y + this.radius >= GROUND_Y) {
+                            this.y = GROUND_Y - this.radius;
+                            if (Math.abs(this.vy) > 45) {
+                                this.vy = -this.vy * this.bounce;
+                                spawnParticle(this.x, GROUND_Y, 'dust');
+                            } else {
+                                this.vy = 0;
+                            }
+                            this.vx *= Math.pow(this.friction, dt * 60);
+                            if (Math.abs(this.vx) < 4) this.vx = 0;
+                        }
+
+                        if (this.x - this.radius < 12) {
+                            this.x = 12 + this.radius;
+                            this.vx = Math.abs(this.vx) * 0.82;
+                        } else if (this.x + this.radius > width - 12) {
+                            this.x = width - 12 - this.radius;
+                            this.vx = -Math.abs(this.vx) * 0.82;
+                        }
+
+                        this.angle += (this.vx * dt) / this.radius;
+                    },
+
+                    draw(ctx) {
+                        if (!this.visible) return;
+                        const heightAbove = Math.max(0, GROUND_Y - (this.y + this.radius));
+                        const shadowScale = clamp(1 - heightAbove / 130, 0.28, 1);
+
+                        ctx.save();
+                        ctx.fillStyle = `rgba(15, 23, 42, ${0.17 * shadowScale})`;
+                        ctx.beginPath();
+                        ctx.ellipse(this.x, GROUND_Y + 2, this.radius * 1.05 * shadowScale, 3.2 * shadowScale, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        ctx.save();
+                        ctx.translate(this.x, this.y);
+                        ctx.rotate(this.angle);
+
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = '#ef4444';
+                        ctx.fill();
+                        ctx.clip();
+
+                        ctx.fillStyle = '#facc15';
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, this.radius * 0.48, this.radius * 1.15, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#fef08a';
+                        ctx.beginPath();
+                        ctx.arc(-this.radius * 0.85, 0, this.radius * 0.45, 0, Math.PI * 2);
+                        ctx.arc(this.radius * 0.85, 0, this.radius * 0.45, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        ctx.save();
+                        ctx.translate(this.x, this.y);
+                        ctx.beginPath();
+                        ctx.arc(-this.radius * 0.3, -this.radius * 0.32, this.radius * 0.28, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(153, 27, 27, 0.32)';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                };
+
+                // -----------------------------------------------------------------
+                // ANIMATED COLORFUL BUTTERFLY
+                // -----------------------------------------------------------------
+                const butterfly = {
+                    active: false,
+                    leaving: false,
+                    x: -30,
+                    y: 62,
+                    baseY: 62,
+                    vx: 85,
+                    wingPhase: 0,
+                    wavePhase: 0,
+                    colorMain: '#ec4899',
+                    colorAccent: '#fde047',
+
+                    spawn() {
+                        const fromLeft = Math.random() > 0.5;
+                        this.x = fromLeft ? -18 : width + 18;
+                        this.vx = fromLeft ? rand(72, 102) : -rand(72, 102);
+                        this.baseY = rand(52, 82);
+                        this.y = this.baseY;
+                        this.wingPhase = 0;
+                        this.wavePhase = rand(0, Math.PI * 2);
+                        this.active = true;
+                        this.leaving = false;
+                        const palettes = [
+                            ['#ec4899', '#fde047'],
+                            ['#8b5cf6', '#38bdf8'],
+                            ['#f97316', '#fef08a']
+                        ];
+                        const pick = palettes[Math.floor(Math.random() * palettes.length)];
+                        this.colorMain = pick[0];
+                        this.colorAccent = pick[1];
+                    },
+
+                    flutterAway() {
+                        if (this.active) this.leaving = true;
+                    },
+
+                    update(dt) {
+                        if (!this.active) return;
+                        this.wingPhase += dt * 23;
+                        this.wavePhase += dt * 3.5;
+
+                        if (this.leaving) {
+                            this.x += this.vx * 1.15 * dt;
+                            this.y -= 72 * dt;
+                            if (this.y < -25 || this.x < -40 || this.x > width + 40) {
+                                this.active = false;
+                            }
+                            return;
+                        }
+
+                        this.x += this.vx * dt;
+                        this.y = this.baseY + Math.sin(this.wavePhase) * 20;
+
+                        if (this.x < 45 && this.vx < 0) this.vx = Math.abs(this.vx);
+                        else if (this.x > width - 45 && this.vx > 0) this.vx = -Math.abs(this.vx);
+
+                        if (Math.random() < dt * 3.8) {
+                            spawnParticle(this.x, this.y, 'sparkle', this.colorAccent);
+                        }
+                    },
+
+                    draw(ctx) {
+                        if (!this.active) return;
+                        const flap = Math.abs(Math.sin(this.wingPhase));
+                        const dir = this.vx >= 0 ? 1 : -1;
+
+                        ctx.save();
+                        ctx.translate(this.x, this.y);
+                        ctx.scale(dir, 1);
+                        ctx.rotate(Math.sin(this.wavePhase) * 0.18);
+
+                        const wingW = 4.2 + flap * 9.2;
+                        ctx.fillStyle = this.colorMain;
+                        ctx.beginPath();
+                        ctx.ellipse(-3, -4, wingW, 7.8, -0.35, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = this.colorAccent;
+                        ctx.beginPath();
+                        ctx.ellipse(-4, 3, wingW * 0.72, 5.4, 0.3, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+                        ctx.beginPath();
+                        ctx.arc(-3 - wingW * 0.25, -4, 1.8, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.strokeStyle = '#1e293b';
+                        ctx.lineWidth = 2;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(0, -5);
+                        ctx.lineTo(0, 5);
+                        ctx.stroke();
+
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(0, -5);
+                        ctx.quadraticCurveTo(3, -10, 6, -9);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                };
+
+                // -----------------------------------------------------------------
+                // PUPPY CLASS (Procedural 2D Vector Art + Behavior Execution)
+                // -----------------------------------------------------------------
+                class Puppy {
+                    constructor(cfg) {
+                        this.name = cfg.name;
+                        this.x = cfg.x;
+                        this.y = GROUND_Y;
+                        this.vx = 0;
+                        this.vy = 0;
+                        this.facing = cfg.facing || 1;
+
+                        this.coatMain = cfg.coatMain;
+                        this.coatLight = cfg.coatLight;
+                        this.coatDark = cfg.coatDark;
+                        this.earColor = cfg.earColor;
+                        this.collarColor = cfg.collarColor;
+                        this.tagColor = cfg.tagColor;
+                        this.hasSpots = cfg.hasSpots || false;
+                        this.spotColor = cfg.spotColor || '#854d0e';
+                        this.scale = cfg.scale || 1;
+
+                        this.runCycle = rand(0, Math.PI * 2);
+                        this.tailPhase = rand(0, Math.PI * 2);
+                        this.pantPhase = rand(0, Math.PI * 2);
+                        this.headTilt = 0;
+                        this.targetHeadTilt = 0;
+                        this.blinkTimer = rand(1.5, 4.5);
+                        this.isBlinking = false;
+
+                        this.state = 'roam';
+                        this.subTimer = rand(1.5, 3.5);
+                        this.targetX = rand(70, Math.max(140, width - 70));
+                        this.napSpotX = this.x;
+                        this.hopCooldown = 0;
+                        this.barkCooldown = rand(1.5, 4.5);
+                        this.zzzCooldown = rand(0.5, 1.2);
+                        this.spinTimer = 0;
+                    }
+
+                    jump(strength = 185) {
+                        if (this.y >= GROUND_Y - 1) {
+                            this.vy = -strength;
+                            spawnParticle(this.x, GROUND_Y, 'dust');
+                        }
+                    }
+
+                    wakeUp() {
+                        if (this.state === 'nap') {
+                            this.jump(160);
+                            spawnBubble(this, Math.random() > 0.5 ? 'Woof!' : 'Yay!');
+                        }
+                    }
+
+                    update(dt, friend) {
+                        if (this.hopCooldown > 0) this.hopCooldown -= dt;
+                        if (this.barkCooldown > 0) this.barkCooldown -= dt;
+                        if (this.zzzCooldown > 0) this.zzzCooldown -= dt;
+                        if (this.spinTimer > 0) this.spinTimer -= dt;
+                        this.subTimer -= dt;
+
+                        this.blinkTimer -= dt;
+                        if (this.blinkTimer <= 0) {
+                            this.isBlinking = !this.isBlinking;
+                            this.blinkTimer = this.isBlinking ? 0.13 : rand(2.2, 5.0);
+                        }
+
+                        this.headTilt += (this.targetHeadTilt - this.headTilt) * Math.min(1, dt * 7);
+
+                        let desiredSpeed = 0;
+                        const runSpeed = this.state === 'zoomies' ? 265 : 142;
+                        const trotSpeed = 76;
+
+                        if (this.state === 'roam') {
+                            if (this.subTimer <= 0) {
+                                const r = Math.random();
+                                if (r < 0.25) {
+                                    this.state = 'sit';
+                                    this.subTimer = rand(2.0, 3.5);
+                                    this.targetHeadTilt = rand(-0.14, 0.14);
+                                } else if (r < 0.48) {
+                                    this.state = 'sniff';
+                                    this.subTimer = rand(1.4, 2.4);
+                                    this.targetHeadTilt = 0.28;
+                                } else {
+                                    this.targetX = rand(55, Math.max(120, width - 55));
+                                    this.subTimer = rand(2.2, 4.2);
+                                    this.targetHeadTilt = 0;
+                                }
+                            } else {
+                                const dx = this.targetX - this.x;
+                                if (Math.abs(dx) < 18) {
+                                    this.targetX = rand(55, Math.max(120, width - 55));
+                                } else {
+                                    desiredSpeed = Math.sign(dx) * trotSpeed;
+                                }
+                            }
+                        }
+                        else if (this.state === 'sit') {
+                            desiredSpeed = 0;
+                            this.facing = friend.x >= this.x ? 1 : -1;
+                            if (this.subTimer <= 0) {
+                                this.state = 'roam';
+                                this.targetX = rand(55, Math.max(120, width - 55));
+                                this.subTimer = rand(2.5, 4.5);
+                                this.targetHeadTilt = 0;
+                            }
+                        }
+                        else if (this.state === 'sniff') {
+                            desiredSpeed = 0;
+                            if (this.subTimer <= 0) {
+                                this.state = 'roam';
+                                this.targetX = rand(55, Math.max(120, width - 55));
+                                this.subTimer = rand(2.5, 4.5);
+                                this.targetHeadTilt = 0;
+                            }
+                        }
+                        else if (this.state === 'chase_ball') {
+                            this.targetHeadTilt = 0;
+                            const dx = ball.x - this.x;
+                            if (Math.abs(dx) > 22) {
+                                desiredSpeed = Math.sign(dx) * runSpeed;
+                            } else {
+                                const kickDir = this.x < width * 0.18 ? 1 : (this.x > width * 0.82 ? -1 : (dx >= 0 ? 1 : -1));
+                                ball.kick(kickDir, rand(0.9, 1.25));
+                                this.jump(148);
+                                if (this.barkCooldown <= 0) {
+                                    spawnBubble(this, Math.random() > 0.5 ? 'Woof!' : 'Yay!');
+                                    this.barkCooldown = rand(2.2, 4.5);
+                                }
+                            }
+                        }
+                        else if (this.state === 'play_together') {
+                            this.targetHeadTilt = -0.08;
+                            const dx = friend.x - this.x;
+                            const dist = Math.abs(dx);
+                            if (dist > 56) {
+                                desiredSpeed = Math.sign(dx) * (runSpeed * 0.9);
+                            } else {
+                                if (this.spinTimer <= 0) {
+                                    this.facing = dx >= 0 ? 1 : -1;
+                                }
+                                if (dist < 32) {
+                                    desiredSpeed = -Math.sign(dx) * (trotSpeed * 0.55);
+                                } else {
+                                    desiredSpeed = 0;
+                                }
+                                if (this.hopCooldown <= 0 && this.y >= GROUND_Y - 1) {
+                                    this.jump(rand(135, 185));
+                                    this.hopCooldown = rand(0.55, 1.05);
+                                    if (Math.random() < 0.35) {
+                                        this.facing *= -1;
+                                        this.spinTimer = 0.22;
+                                    }
+                                    spawnParticle(this.x, this.y - 42, Math.random() < 0.65 ? 'heart' : 'sparkle');
+                                    if (this.barkCooldown <= 0 && Math.random() < 0.5) {
+                                        spawnBubble(this, Math.random() > 0.5 ? 'Play!' : 'Yay!');
+                                        this.barkCooldown = rand(2.0, 4.0);
+                                    }
+                                }
+                            }
+                        }
+                        else if (this.state === 'zoomies') {
+                            this.targetHeadTilt = -0.12;
+                            const dx = this.targetX - this.x;
+                            if (Math.abs(dx) < 38) {
+                                this.targetX = this.x < width / 2 ? width - 45 : 45;
+                                this.jump(160);
+                                if (this.barkCooldown <= 0) {
+                                    spawnBubble(this, Math.random() > 0.5 ? 'Zoom!' : 'Yay!');
+                                    this.barkCooldown = rand(1.6, 3.2);
+                                }
+                            }
+                            desiredSpeed = Math.sign(this.targetX - this.x) * runSpeed;
+                            if (Math.random() < dt * 11 && this.y >= GROUND_Y - 1) {
+                                spawnParticle(this.x - this.facing * 14, GROUND_Y, 'dust');
+                            }
+                            if (Math.random() < dt * 16) {
+                                spawnParticle(this.x - this.facing * 18, this.y - 18, 'trail');
+                            }
+                        }
+                        else if (this.state === 'chase_butterfly') {
+                            if (butterfly.active) {
+                                const dx = butterfly.x - this.x;
+                                this.facing = dx >= 0 ? 1 : -1;
+                                this.targetHeadTilt = -0.25;
+                                if (Math.abs(dx) > 26) {
+                                    desiredSpeed = Math.sign(dx) * (runSpeed * 0.94);
+                                } else {
+                                    desiredSpeed = Math.sign(dx) * 35;
+                                    if (this.hopCooldown <= 0 && this.y >= GROUND_Y - 1) {
+                                        this.jump(rand(185, 235));
+                                        this.hopCooldown = rand(0.6, 1.15);
+                                        if (this.barkCooldown <= 0) {
+                                            spawnBubble(this, Math.random() > 0.5 ? 'Ooh!' : 'Woof!');
+                                            this.barkCooldown = rand(2.0, 3.8);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        else if (this.state === 'nap') {
+                            this.targetHeadTilt = 0;
+                            const dx = this.napSpotX - this.x;
+                            if (Math.abs(dx) > 12) {
+                                desiredSpeed = Math.sign(dx) * trotSpeed;
+                            } else {
+                                desiredSpeed = 0;
+                                if (this.zzzCooldown <= 0) {
+                                    spawnParticle(this.x + this.facing * 8, GROUND_Y - 22, 'zzz');
+                                    this.zzzCooldown = rand(0.9, 1.5);
+                                    if (Math.random() < 0.22 && this.barkCooldown <= 0) {
+                                        spawnBubble(this, 'Zzz...');
+                                        this.barkCooldown = rand(3.5, 6.0);
+                                    }
+                                }
+                            }
+                        }
+
+                        const accel = this.state === 'zoomies' ? 13 : 8.8;
+                        this.vx += (desiredSpeed - this.vx) * Math.min(1, dt * accel);
+                        this.x += this.vx * dt;
+
+                        if (Math.abs(this.vx) > 8 && this.state !== 'play_together' && this.state !== 'sit') {
+                            this.facing = this.vx > 0 ? 1 : -1;
+                        }
+
+                        this.vy += 680 * dt;
+                        this.y += this.vy * dt;
+                        if (this.y >= GROUND_Y) {
+                            this.y = GROUND_Y;
+                            this.vy = 0;
+                        }
+
+                        const margin = 34;
+                        if (this.x < margin) {
+                            this.x = margin;
+                            this.vx = Math.abs(this.vx) * 0.5;
+                            this.facing = 1;
+                        } else if (this.x > width - margin) {
+                            this.x = width - margin;
+                            this.vx = -Math.abs(this.vx) * 0.5;
+                            this.facing = -1;
+                        }
+
+                        const speedAbs = Math.abs(this.vx);
+                        if (speedAbs > 8 && this.y >= GROUND_Y - 2) {
+                            this.runCycle += dt * (6.5 + speedAbs * 0.088);
+                        }
+                        const tailSpeed = (this.state === 'play_together' || this.state === 'zoomies' || this.state === 'chase_ball') ? 19 : 9.5;
+                        this.tailPhase += dt * tailSpeed;
+                        this.pantPhase += dt * 11;
+                    }
+
+                    draw(ctx) {
+                        const speedAbs = Math.abs(this.vx);
+                        const isMoving = speedAbs > 10;
+                        const isSitting = this.state === 'sit' && !isMoving && this.y >= GROUND_Y - 1;
+                        const isSleeping = this.state === 'nap' && !isMoving && this.y >= GROUND_Y - 1;
+                        const isAirborne = this.y < GROUND_Y - 2;
+                        const isZooming = this.state === 'zoomies' && isMoving;
+
+                        if (isSleeping) {
+                            const breath = Math.sin(this.pantPhase * 0.28) * 1.15;
+                            ctx.save();
+                            ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+                            ctx.beginPath();
+                            ctx.ellipse(this.x, GROUND_Y + 2, 24 * this.scale, 4.2, 0, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            ctx.translate(this.x, GROUND_Y);
+                            ctx.scale(this.facing * this.scale, this.scale);
+
+                            ctx.fillStyle = this.coatMain;
+                            ctx.beginPath();
+                            ctx.ellipse(-2, -10 - breath * 0.4, 21, 11.5 + breath * 0.45, 0, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            if (this.hasSpots) {
+                                ctx.fillStyle = this.spotColor;
+                                ctx.beginPath();
+                                ctx.ellipse(-8, -14 - breath * 0.4, 7.5, 4.8, 0.15, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+
+                            ctx.strokeStyle = this.coatDark;
+                            ctx.lineWidth = 5.5;
+                            ctx.lineCap = 'round';
+                            ctx.beginPath();
+                            ctx.moveTo(-20, -8);
+                            ctx.quadraticCurveTo(-18, -1, -8, -2);
+                            ctx.stroke();
+
+                            ctx.fillStyle = this.coatLight;
+                            ctx.beginPath();
+                            ctx.ellipse(12, -3, 6.5, 3.2, 0, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            ctx.strokeStyle = this.collarColor;
+                            ctx.lineWidth = 3.5;
+                            ctx.beginPath();
+                            ctx.moveTo(4, -15 - breath * 0.3);
+                            ctx.quadraticCurveTo(9, -11, 13, -13);
+                            ctx.stroke();
+
+                            ctx.save();
+                            ctx.translate(10, -11 - breath * 0.25);
+                            ctx.fillStyle = this.coatMain;
+                            ctx.beginPath();
+                            ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            if (this.hasSpots) {
+                                ctx.fillStyle = this.spotColor;
+                                ctx.beginPath();
+                                ctx.ellipse(3.5, -1.5, 4.5, 3.8, 0.2, 0, Math.PI * 2);
+                                ctx.fill();
+                            }
+
+                            ctx.fillStyle = this.coatLight;
+                            ctx.beginPath();
+                            ctx.ellipse(8.5, 2.5, 5.2, 3.8, 0, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            ctx.fillStyle = '#1e293b';
+                            ctx.beginPath();
+                            ctx.ellipse(12.2, 1.5, 2.4, 1.8, 0, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            ctx.strokeStyle = '#1e293b';
+                            ctx.lineWidth = 1.6;
+                            ctx.lineCap = 'round';
+                            ctx.beginPath();
+                            ctx.moveTo(2, -1);
+                            ctx.quadraticCurveTo(4.5, 1.4, 7, -1);
+                            ctx.stroke();
+
+                            ctx.fillStyle = this.earColor;
+                            ctx.beginPath();
+                            ctx.ellipse(-4.5, 1.5, 4.8, 7.8, 0.35, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                            ctx.restore();
+                            return;
+                        }
+
+                        const bounceY = (isMoving && !isAirborne) ? -Math.abs(Math.sin(this.runCycle)) * (isZooming ? 6 : 4.5) : 0;
+                        const heightAbove = Math.max(0, GROUND_Y - this.y);
+                        const shadowScale = clamp(1 - heightAbove / 115, 0.32, 1);
+
+                        ctx.save();
+                        ctx.fillStyle = `rgba(15, 23, 42, ${0.15 * shadowScale})`;
+                        ctx.beginPath();
+                        ctx.ellipse(this.x, GROUND_Y + 2, 23 * this.scale * shadowScale, 4.2 * shadowScale, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        ctx.save();
+                        ctx.translate(this.x, this.y + bounceY);
+                        ctx.scale(this.facing * this.scale, this.scale);
+                        if (isZooming) ctx.rotate(0.11);
+
+                        const legSwing = isAirborne ? 0.58 : (isMoving ? Math.sin(this.runCycle) * (isZooming ? 0.85 : 0.65) : 0);
+                        const legSwingOpp = isAirborne ? -0.48 : (isMoving ? Math.sin(this.runCycle + Math.PI) * (isZooming ? 0.85 : 0.65) : 0);
+
+                        const tailWag = Math.sin(this.tailPhase) * 0.45;
+                        ctx.save();
+                        ctx.translate(isSitting ? -16 : -19, isSitting ? -13 : -22);
+                        ctx.rotate(-0.65 + tailWag);
+                        ctx.strokeStyle = this.coatDark;
+                        ctx.lineWidth = 6.5;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.quadraticCurveTo(-8, -8, -4, -15);
+                        ctx.stroke();
+                        ctx.strokeStyle = this.coatLight;
+                        ctx.lineWidth = 4;
+                        ctx.beginPath();
+                        ctx.moveTo(-5, -10);
+                        ctx.lineTo(-4, -15);
+                        ctx.stroke();
+                        ctx.restore();
+
+                        if (!isSitting) {
+                            this._drawLeg(ctx, -12, -13, legSwingOpp, this.coatDark);
+                            this._drawLeg(ctx, 11, -13, legSwing, this.coatDark);
+                        }
+
+                        ctx.save();
+                        if (isSitting) {
+                            ctx.fillStyle = this.coatMain;
+                            ctx.beginPath();
+                            ctx.ellipse(-3, -15, 16, 13, -0.45, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.fillStyle = this.coatLight;
+                            ctx.beginPath();
+                            ctx.ellipse(4, -14, 8, 9, -0.25, 0, Math.PI * 2);
+                            ctx.fill();
+                        } else {
+                            ctx.fillStyle = this.coatMain;
+                            ctx.beginPath();
+                            ctx.roundRect(-20, -27, 36, 18, 10);
+                            ctx.fill();
+                            ctx.fillStyle = this.coatLight;
+                            ctx.beginPath();
+                            ctx.ellipse(-1, -13, 13, 5, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        if (this.hasSpots) {
+                            ctx.fillStyle = this.spotColor;
+                            ctx.beginPath();
+                            if (isSitting) ctx.ellipse(-9, -18, 6.5, 5, -0.4, 0, Math.PI * 2);
+                            else ctx.ellipse(-8, -22, 8.5, 5.5, 0.15, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        ctx.restore();
+
+                        if (isSitting) {
+                            ctx.fillStyle = this.coatMain;
+                            ctx.beginPath();
+                            ctx.ellipse(-10, -7, 8, 6, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                            this._drawLeg(ctx, 7, -12, 0.08, this.coatMain);
+                            this._drawLeg(ctx, 12, -12, -0.05, this.coatLight);
+                        } else {
+                            this._drawLeg(ctx, -14, -13, legSwing, this.coatMain);
+                            this._drawLeg(ctx, 9, -13, legSwingOpp, this.coatMain);
+                        }
+
+                        ctx.save();
+                        const collarX = isSitting ? 8 : 11;
+                        const collarY = -24;
+                        ctx.strokeStyle = this.collarColor;
+                        ctx.lineWidth = 4.2;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(collarX - 6, collarY - 2);
+                        ctx.quadraticCurveTo(collarX + 2, collarY + 4, collarX + 8, collarY - 1);
+                        ctx.stroke();
+
+                        ctx.fillStyle = this.tagColor;
+                        ctx.beginPath();
+                        ctx.arc(collarX + 4, collarY + 5, 2.8, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        ctx.save();
+                        const headX = isSitting ? 10 : 15;
+                        const headY = isSitting ? -34 : -32;
+                        ctx.translate(headX, headY);
+                        ctx.rotate(this.headTilt + (isMoving ? Math.sin(this.runCycle) * 0.05 : 0));
+
+                        const earFlop = isAirborne ? -0.35 : (isMoving ? Math.sin(this.runCycle * 1.1) * 0.28 : Math.sin(this.tailPhase * 0.4) * 0.05);
+
+                        ctx.save();
+                        ctx.translate(4, -7);
+                        ctx.rotate(-0.2 - earFlop * 0.6);
+                        ctx.fillStyle = this.earColor;
+                        ctx.beginPath();
+                        ctx.ellipse(2, 7, 5, 9, -0.15, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        ctx.fillStyle = this.coatMain;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 12.5, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = this.coatLight;
+                        ctx.beginPath();
+                        ctx.ellipse(3, 4, 7, 5.5, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        if (this.hasSpots) {
+                            ctx.fillStyle = this.spotColor;
+                            ctx.beginPath();
+                            ctx.ellipse(4.5, -2.5, 5.2, 4.6, 0.2, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        ctx.fillStyle = this.coatLight;
+                        ctx.beginPath();
+                        ctx.ellipse(10.5, 2.5, 6.2, 4.8, 0, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#1e293b';
+                        ctx.beginPath();
+                        ctx.ellipse(14.8, 0.8, 2.9, 2.2, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                        ctx.beginPath();
+                        ctx.arc(14.1, 0.1, 0.8, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        const showTongue = isSitting || this.state === 'play_together' || this.state === 'zoomies' || this.state === 'chase_ball';
+                        if (showTongue) {
+                            const pant = Math.sin(this.pantPhase) * 1.1;
+                            ctx.fillStyle = '#fb7185';
+                            ctx.beginPath();
+                            ctx.ellipse(11.5, 6.8 + pant * 0.4, 2.6, 3.6 + pant * 0.3, 0.15, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        ctx.strokeStyle = '#334155';
+                        ctx.lineWidth = 1.2;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(13.5, 3.5);
+                        ctx.quadraticCurveTo(11, 5.8, 8.2, 4.2);
+                        ctx.stroke();
+
+                        if (this.isBlinking) {
+                            ctx.strokeStyle = '#1e293b';
+                            ctx.lineWidth = 1.8;
+                            ctx.beginPath();
+                            ctx.moveTo(2.5, -2.5);
+                            ctx.quadraticCurveTo(5, -4, 7.5, -2.5);
+                            ctx.stroke();
+                        } else {
+                            ctx.fillStyle = '#0f172a';
+                            ctx.beginPath();
+                            ctx.arc(5.2, -2.5, 2.4, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.fillStyle = '#ffffff';
+                            ctx.beginPath();
+                            ctx.arc(5.9, -3.3, 0.9, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+
+                        ctx.save();
+                        ctx.translate(-5.5, -5.5);
+                        ctx.rotate(0.22 + earFlop);
+                        ctx.fillStyle = this.earColor;
+                        ctx.beginPath();
+                        ctx.ellipse(-1, 7.5, 5.2, 9.2, 0.18, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+
+                        ctx.restore();
+                        ctx.restore();
+                    }
+
+                    _drawLeg(ctx, x, y, angle, color) {
+                        ctx.save();
+                        ctx.translate(x, y);
+                        ctx.rotate(angle);
+                        ctx.fillStyle = color;
+                        ctx.beginPath();
+                        ctx.roundRect(-3.4, 0, 6.8, 13.5, 3.4);
+                        ctx.fill();
+                        ctx.fillStyle = this.coatLight;
+                        ctx.beginPath();
+                        ctx.ellipse(0.8, 12.5, 3.8, 2.3, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                // Instantiate Sunny & Spot
+                const sunny = new Puppy({
+                    name: 'Sunny',
+                    x: Math.max(80, width * 0.28),
+                    facing: 1,
+                    coatMain: '#eab308',
+                    coatLight: '#fef08a',
+                    coatDark: '#ca8a04',
+                    earColor: '#b45309',
+                    collarColor: '#ef4444',
+                    tagColor: '#fde047',
+                    hasSpots: false,
+                    scale: 1.0
+                });
+
+                const spot = new Puppy({
+                    name: 'Spot',
+                    x: Math.min(width - 80, width * 0.72),
+                    facing: -1,
+                    coatMain: '#fffbeb',
+                    coatLight: '#ffffff',
+                    coatDark: '#e7e5e4',
+                    earColor: '#92400e',
+                    collarColor: '#0d9488',
+                    tagColor: '#e2e8f0',
+                    hasSpots: true,
+                    spotColor: '#92400e',
+                    scale: 0.96
+                });
+
+                // -----------------------------------------------------------------
+                // AUTONOMOUS AI DIRECTOR & RANDOM EVENT SCHEDULER
+                // -----------------------------------------------------------------
+                const AIDirector = {
+                    autoEnabled: true,
+                    currentEvent: 'roam',
+                    lastEvent: null,
+                    energy: 82,
+                    eventElapsed: 0,
+                    nextEventDuration: 8.5,
+                    log: [],
+                    onStateChange: null,
+
+                    pickNextRandomEvent() {
+                        const weights = {
+                            roam: this.energy < 40 ? 24 : 16,
+                            ball: this.energy > 35 ? 22 : 10,
+                            play: this.energy > 30 ? 20 : 12,
+                            zoomies: this.energy > 62 ? 24 : (this.energy > 38 ? 10 : 3),
+                            butterfly: this.energy > 35 ? 20 : 9,
+                            nap: this.energy < 32 ? 42 : (this.energy < 55 ? 16 : 6)
+                        };
+
+                        weights[this.currentEvent] = 0;
+
+                        const entries = Object.entries(weights);
+                        const total = entries.reduce((sum, [, w]) => sum + w, 0);
+                        let roll = Math.random() * total;
+                        for (const [id, w] of entries) {
+                            roll -= w;
+                            if (roll <= 0) return id;
+                        }
+                        return 'roam';
+                    },
+
+                    triggerEvent(eventId, source = 'AI', customBallX = null) {
+                        const meta = ACTIVITIES[eventId] || ACTIVITIES.roam;
+                        this.lastEvent = this.currentEvent;
+                        this.currentEvent = meta.id;
+                        this.eventElapsed = 0;
+                        this.nextEventDuration = rand(6.5, 13.5);
+
+                        if (meta.id !== 'butterfly') butterfly.flutterAway();
+                        if (meta.id !== 'ball') ball.visible = false;
+
+                        if (meta.id !== 'nap') {
+                            sunny.wakeUp();
+                            spot.wakeUp();
+                        }
+
+                        if (meta.id === 'roam') {
+                            sunny.state = 'roam';
+                            spot.state = 'roam';
+                            sunny.subTimer = rand(1.5, 3.0);
+                            spot.subTimer = rand(1.5, 3.0);
+                        } else if (meta.id === 'ball') {
+                            ball.toss(customBallX);
+                            sunny.state = 'chase_ball';
+                            spot.state = 'chase_ball';
+                            spawnBubble(sunny, 'Woof!');
+                        } else if (meta.id === 'play') {
+                            sunny.state = 'play_together';
+                            spot.state = 'play_together';
+                            spawnBubble(spot, 'Play!');
+                        } else if (meta.id === 'zoomies') {
+                            sunny.state = 'zoomies';
+                            spot.state = 'zoomies';
+                            sunny.targetX = sunny.x < width / 2 ? width - 45 : 45;
+                            spot.targetX = spot.x < width / 2 ? width - 45 : 45;
+                            spawnBubble(sunny, 'Zoom!');
+                        } else if (meta.id === 'butterfly') {
+                            butterfly.spawn();
+                            sunny.state = 'chase_butterfly';
+                            spot.state = 'chase_butterfly';
+                            spawnBubble(spot, 'Ooh!');
+                        } else if (meta.id === 'nap') {
+                            const center = clamp((sunny.x + spot.x) / 2, 95, width - 95);
+                            sunny.napSpotX = center - 28;
+                            spot.napSpotX = center + 28;
+                            sunny.state = 'nap';
+                            spot.state = 'nap';
+                        }
+
+                        const now = new Date();
+                        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                        this.log.unshift({
+                            icon: meta.icon,
+                            title: meta.title,
+                            source,
+                            time: timeStr
+                        });
+                        if (this.log.length > 5) this.log.pop();
+
+                        if (typeof this.onStateChange === 'function') {
+                            this.onStateChange(this.getSnapshot());
+                        }
+                    },
+
+                    update(dt) {
+                        const energyRates = {
+                            roam: +1.5,
+                            ball: -3.2,
+                            play: -2.5,
+                            zoomies: -6.5,
+                            butterfly: -3.5,
+                            nap: +9.5
+                        };
+                        const rate = energyRates[this.currentEvent] ?? 0;
+                        this.energy = clamp(this.energy + rate * dt, 5, 100);
+
+                        if (this.autoEnabled) {
+                            this.eventElapsed += dt;
+                            if (this.eventElapsed >= this.nextEventDuration) {
+                                const nextId = this.pickNextRandomEvent();
+                                this.triggerEvent(nextId, 'AI');
+                            }
+                        }
+                    },
+
+                    getSnapshot() {
+                        const meta = ACTIVITIES[this.currentEvent];
+                        return {
+                            event: meta,
+                            autoEnabled: this.autoEnabled,
+                            energy: Math.round(this.energy),
+                            remaining: Math.max(0, this.nextEventDuration - this.eventElapsed),
+                            progress: clamp((this.eventElapsed / this.nextEventDuration) * 100, 0, 100),
+                            log: this.log
+                        };
+                    }
+                };
+
+                // -----------------------------------------------------------------
+                // RENDER PARTICLES & SPEECH BUBBLES
+                // -----------------------------------------------------------------
+                function updateAndDrawEffects(dt) {
+                    for (let i = particles.length - 1; i >= 0; i--) {
+                        const p = particles[i];
+                        p.life += dt;
+                        if (p.life >= p.maxLife) {
+                            particles.splice(i, 1);
+                            continue;
+                        }
+                        p.x += p.vx * dt;
+                        p.y += p.vy * dt;
+                        const progress = p.life / p.maxLife;
+                        const alpha = p.alpha * (1 - progress);
+
+                        ctx.save();
+                        ctx.globalAlpha = alpha;
+                        ctx.fillStyle = p.color;
+                        if (p.type === 'heart') {
+                            const s = p.size * (0.7 + progress * 0.4);
+                            ctx.translate(p.x, p.y);
+                            ctx.beginPath();
+                            ctx.moveTo(0, s * 0.3);
+                            ctx.bezierCurveTo(-s * 0.6, -s * 0.4, -s * 1.1, s * 0.3, 0, s);
+                            ctx.bezierCurveTo(s * 1.1, s * 0.3, s * 0.6, -s * 0.4, 0, s * 0.3);
+                            ctx.fill();
+                        } else if (p.type === 'sparkle') {
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate(progress * 3);
+                            const s = p.size;
+                            ctx.beginPath();
+                            ctx.moveTo(0, -s);
+                            ctx.lineTo(s * 0.3, -s * 0.3);
+                            ctx.lineTo(s, 0);
+                            ctx.lineTo(s * 0.3, s * 0.3);
+                            ctx.lineTo(0, s);
+                            ctx.lineTo(-s * 0.3, s * 0.3);
+                            ctx.lineTo(-s, 0);
+                            ctx.lineTo(-s * 0.3, -s * 0.3);
+                            ctx.closePath();
+                            ctx.fill();
+                        } else if (p.type === 'dust' || p.type === 'trail') {
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.size * (p.type === 'trail' ? (1 - progress * 0.6) : (0.6 + progress * 0.8)), 0, Math.PI * 2);
+                            ctx.fill();
+                        } else if (p.type === 'zzz') {
+                            ctx.font = `700 ${Math.round(p.size * (0.85 + progress * 0.35))}px Inter, sans-serif`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(p.text, p.x, p.y);
+                        }
+                        ctx.restore();
+                    }
+
+                    for (let i = bubbles.length - 1; i >= 0; i--) {
+                        const b = bubbles[i];
+                        b.life += dt;
+                        if (b.life >= b.maxLife) {
+                            bubbles.splice(i, 1);
+                            continue;
+                        }
+                        const progress = b.life / b.maxLife;
+                        const alpha = progress < 0.15 ? progress / 0.15 : (progress > 0.75 ? (1 - progress) / 0.25 : 1);
+                        const bx = b.puppy.x + b.puppy.facing * 12;
+                        const by = b.puppy.y + b.offsetY - progress * 14;
+
+                        ctx.save();
+                        ctx.globalAlpha = clamp(alpha, 0, 1);
+                        ctx.font = '700 11px Inter, sans-serif';
+                        const textW = ctx.measureText(b.text).width;
+                        const boxW = textW + 16;
+                        const boxH = 21;
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.strokeStyle = '#e2e8f0';
+                        ctx.lineWidth = 1.2;
+                        ctx.beginPath();
+                        ctx.roundRect(bx - boxW / 2, by - boxH / 2, boxW, boxH, 10);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#334155';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(b.text, bx, by + 0.5);
+                        ctx.restore();
+                    }
+                }
+
+                // -----------------------------------------------------------------
+                // MAIN ANIMATION LOOP
+                // -----------------------------------------------------------------
+                let lastTime = 0;
+
+                function animate(timestamp) {
+                    if (!lastTime) lastTime = timestamp;
+                    const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+                    lastTime = timestamp;
+
+                    ctx.clearRect(0, 0, width, HEIGHT);
+
+                    AIDirector.update(dt);
+                    ball.update(dt);
+                    butterfly.update(dt);
+                    sunny.update(dt, spot);
+                    spot.update(dt, sunny);
+
+                    ball.draw(ctx);
+                    sunny.draw(ctx);
+                    spot.draw(ctx);
+                    butterfly.draw(ctx);
+                    updateAndDrawEffects(dt);
+
+                    requestAnimationFrame(animate);
+                }
+
+                window.PuppyOverlay = {
+                    trigger(activityId, customBallX) {
+                        AIDirector.triggerEvent(activityId, 'Manual', customBallX);
+                    },
+                    triggerRandomNow() {
+                        const nextId = AIDirector.pickNextRandomEvent();
+                        AIDirector.triggerEvent(nextId, 'Random');
+                    },
+                    setAutoAI(enabled) {
+                        AIDirector.autoEnabled = Boolean(enabled);
+                    },
+                    getSnapshot() {
+                        return AIDirector.getSnapshot();
+                    },
+                    onStateChange(cb) {
+                        AIDirector.onStateChange = cb;
+                    }
+                };
+
+                window.addEventListener('load', function () {
+                    AIDirector.triggerEvent('roam', 'AI');
+                    requestAnimationFrame(animate);
+                });
+            })();
+    </script>
+
+    <!-- Seasonal Winter Snow Theme + Mild Snowfall + Santa & Reindeer Every 1 Minute (Auto-expires after Jan 31) -->
+    <script>
+        (function () {
+            // Auto-active during Winter Season: December 1 – January 31
+            // Optional URL preview/override: ?winter=on or ?winter=off
+            var params = new URLSearchParams(window.location.search);
+            var forced = params.get('winter');
+            var now = new Date();
+            var m = now.getMonth(); // 0 = Jan, 11 = Dec
+            var isWinter = forced === 'on' ? true : (forced === 'off' ? false : (m === 11 || m === 0));
+            if (!isWinter) return; // Completely vanishes outside winter season!
+
+            document.documentElement.classList.add('winter-season');
+
+            var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var pageViewer = document.getElementById('page-viewer');
+
+            function isViewerOpen() {
+                var open = pageViewer && pageViewer.classList.contains('open');
+                document.body.classList.toggle('winter-viewer-open', Boolean(open));
+                return Boolean(open);
+            }
+
+            // 1. Mild Full-Screen Snowfall Canvas
+            var snowCanvas = document.createElement('canvas');
+            snowCanvas.id = 'winter-snow-canvas';
+            snowCanvas.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(snowCanvas);
+            var sCtx = snowCanvas.getContext('2d');
+            var sw = 0, sh = 0, dpr = 1;
+            var flakes = [];
+            var FLAKE_COUNT = prefersReduced ? 28 : 64;
+
+            function resizeSnow() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                sw = window.innerWidth;
+                sh = window.innerHeight;
+                snowCanvas.width = Math.round(sw * dpr);
+                snowCanvas.height = Math.round(sh * dpr);
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function makeFlake(randomY) {
+                var crystal = Math.random() < 0.22;
+                return {
+                    x: Math.random() * sw,
+                    y: randomY ? Math.random() * sh : -12 - Math.random() * 40,
+                    r: crystal ? 3.2 + Math.random() * 2.2 : 1.2 + Math.random() * 2.4,
+                    vy: 16 + Math.random() * 28,
+                    vxDrift: 6 + Math.random() * 14,
+                    phase: Math.random() * Math.PI * 2,
+                    freq: 0.45 + Math.random() * 0.65,
+                    alpha: 0.26 + Math.random() * 0.48,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpd: (Math.random() - 0.5) * 0.9,
+                    crystal: crystal
+                };
+            }
+
+            resizeSnow();
+            for (var i = 0; i < FLAKE_COUNT; i++) flakes.push(makeFlake(true));
+            window.addEventListener('resize', resizeSnow);
+
+            function drawCrystal(x, y, r, rot, alpha) {
+                sCtx.save();
+                sCtx.translate(x, y);
+                sCtx.rotate(rot);
+                sCtx.strokeStyle = 'rgba(235, 247, 255, ' + alpha + ')';
+                sCtx.lineWidth = 1.05;
+                sCtx.lineCap = 'round';
+                for (var arm = 0; arm < 3; arm++) {
+                    sCtx.beginPath();
+                    sCtx.moveTo(-r, 0);
+                    sCtx.lineTo(r, 0);
+                    sCtx.stroke();
+                    sCtx.rotate(Math.PI / 3);
+                }
+                sCtx.restore();
+            }
+
+            var lastSnowTs = 0;
+            function snowLoop(ts) {
+                if (!lastSnowTs) lastSnowTs = ts;
+                var dt = Math.min(0.05, (ts - lastSnowTs) / 1000);
+                lastSnowTs = ts;
+
+                if (!document.hidden && !isViewerOpen()) {
+                    sCtx.clearRect(0, 0, sw, sh);
+                    for (var k = 0; k < flakes.length; k++) {
+                        var f = flakes[k];
+                        f.phase += dt * f.freq;
+                        f.x += Math.sin(f.phase) * f.vxDrift * dt;
+                        f.y += f.vy * dt * (prefersReduced ? 0.55 : 1);
+                        f.rot += f.rotSpd * dt;
+
+                        if (f.y > sh + 16) {
+                            flakes[k] = makeFlake(false);
+                            continue;
+                        }
+                        if (f.x < -16) f.x = sw + 14;
+                        else if (f.x > sw + 16) f.x = -14;
+
+                        if (f.crystal) {
+                            drawCrystal(f.x, f.y, f.r, f.rot, f.alpha);
+                        } else {
+                            sCtx.beginPath();
+                            sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                            sCtx.fillStyle = 'rgba(240, 249, 255, ' + f.alpha + ')';
+                            sCtx.fill();
+                        }
+                    }
+                }
+                requestAnimationFrame(snowLoop);
+            }
+            requestAnimationFrame(snowLoop);
+
+            // 3. Santa & Reindeer Sleigh Flyby (First after 3.5s, then EVERY 1 MINUTE)
+            var santaStage = document.createElement('div');
+            santaStage.id = 'winter-santa-stage';
+            santaStage.setAttribute('aria-hidden', 'true');
+            santaStage.innerHTML =
+                '<div class="winter-santa-rig" id="winter-santa-rig">' +
+                    '<div class="winter-hohoho">Ho! Ho! Ho! ✨</div>' +
+                    '<svg viewBox="0 0 380 120" width="100%" xmlns="http://www.w3.org/2000/svg">' +
+                        '<defs>' +
+                            '<linearGradient id="wsSleigh" x1="0" y1="0" x2="0" y2="1">' +
+                                '<stop offset="0%" stop-color="#ef4444"/>' +
+                                '<stop offset="100%" stop-color="#991b1b"/>' +
+                            '</linearGradient>' +
+                            '<linearGradient id="wsGold" x1="0" y1="0" x2="1" y2="0">' +
+                                '<stop offset="0%" stop-color="#fde047"/>' +
+                                '<stop offset="50%" stop-color="#f59e0b"/>' +
+                                '<stop offset="100%" stop-color="#fef08a"/>' +
+                            '</linearGradient>' +
+                        '</defs>' +
+
+                        // Golden Reins connecting sleigh to both reindeer
+                        '<path d="M 136 66 Q 186 58 232 62" fill="none" stroke="url(#wsGold)" stroke-width="2" stroke-linecap="round"/>' +
+                        '<path d="M 136 66 Q 218 46 312 58" fill="none" stroke="url(#wsGold)" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>' +
+
+                        // Gift Sack & Wrapped Presents inside sleigh
+                        '<ellipse cx="64" cy="54" rx="22" ry="18" fill="#854d0e" stroke="#fef08a" stroke-width="1.2"/>' +
+                        '<rect x="52" y="34" width="13" height="12" rx="2" fill="#22c55e" stroke="#fde047" stroke-width="1.2" transform="rotate(-12 58 40)"/>' +
+                        '<rect x="65" y="36" width="12" height="11" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" transform="rotate(10 71 41)"/>' +
+                        '<rect x="58" y="29" width="10" height="9" rx="2" fill="#facc15" stroke="#ef4444" stroke-width="1"/>' +
+
+                        // Santa sitting in sleigh
+                        '<g transform="translate(88, 22)">' +
+                            '<ellipse cx="14" cy="30" rx="14" ry="15" fill="#dc2626"/>' +
+                            '<rect x="2" y="31" width="24" height="4" rx="2" fill="#1f2937"/>' +
+                            '<rect x="11" y="30" width="6" height="6" rx="1" fill="#fde047"/>' +
+                            // Waving arm
+                            '<g class="santa-arm">' +
+                                '<path d="M 22 26 Q 32 14 36 8" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>' +
+                                '<circle cx="37" cy="7" r="4" fill="#ffffff"/>' +
+                            '</g>' +
+                            // Head, beard & hat
+                            '<circle cx="15" cy="14" r="8.5" fill="#fed7aa"/>' +
+                            '<path d="M 7 15 Q 15 30 24 15 Z" fill="#f8fafc"/>' +
+                            '<circle cx="18" cy="13" r="1.3" fill="#1e293b"/>' +
+                            '<circle cx="16.5" cy="16" r="1.8" fill="#fb7185"/>' +
+                            '<path d="M 5 11 Q 12 -4 25 9 Z" fill="#dc2626"/>' +
+                            '<rect x="5" y="9" width="19" height="4" rx="2" fill="#ffffff"/>' +
+                            '<circle cx="5" cy="2" r="3.4" fill="#ffffff"/>' +
+                        '</g>' +
+
+                        // Crimson & Gold Sleigh Body + Runners
+                        '<path d="M 32 52 Q 36 84 62 84 L 122 84 Q 140 84 142 66 Q 130 62 122 72 L 116 56 L 42 56 Z" fill="url(#wsSleigh)" stroke="url(#wsGold)" stroke-width="2.2" stroke-linejoin="round"/>' +
+                        '<path d="M 36 58 Q 48 64 118 62" fill="none" stroke="#fef08a" stroke-width="1.5" opacity="0.8"/>' +
+                        '<path d="M 22 92 L 138 92 Q 156 92 154 74" fill="none" stroke="url(#wsGold)" stroke-width="3.6" stroke-linecap="round"/>' +
+                        '<line x1="56" y1="84" x2="56" y2="92" stroke="url(#wsGold)" stroke-width="2.8"/>' +
+                        '<line x1="108" y1="84" x2="108" y2="92" stroke="url(#wsGold)" stroke-width="2.8"/>' +
+
+                        // Back Reindeer (Dasher)
+                        '<g transform="translate(194, 38)">' +
+                            '<path class="reindeer-leg-b" d="M 18 32 L 12 52" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/>' +
+                            '<path class="reindeer-leg-a" d="M 24 32 L 28 52" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/>' +
+                            '<path class="reindeer-leg-a" d="M 42 30 L 48 50" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/>' +
+                            '<path class="reindeer-leg-b" d="M 46 30 L 58 46" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/>' +
+                            '<ellipse cx="32" cy="26" rx="19" ry="10.5" fill="#92400e"/>' +
+                            '<circle cx="13" cy="23" r="3.6" fill="#fef3c7"/>' +
+                            '<path d="M 44 22 L 54 8" stroke="#92400e" stroke-width="9" stroke-linecap="round"/>' +
+                            '<ellipse cx="58" cy="10" rx="9" ry="5.8" fill="#a16207"/>' +
+                            '<path d="M 52 5 L 48 -6 M 48 -2 L 43 -4 M 56 4 L 58 -7 M 58 -2 L 64 -4" stroke="#fef3c7" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+                            '<path d="M 46 18 L 58 22" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>' +
+                            '<circle cx="60" cy="9" r="1.2" fill="#1e293b"/>' +
+                            '<circle cx="66" cy="11" r="2.1" fill="#451a03"/>' +
+                        '</g>' +
+
+                        // Lead Reindeer (Rudolph with Glowing Red Nose!)
+                        '<g transform="translate(274, 30)">' +
+                            '<path class="reindeer-leg-a" d="M 18 32 L 10 52" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>' +
+                            '<path class="reindeer-leg-b" d="M 24 32 L 30 52" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>' +
+                            '<path class="reindeer-leg-b" d="M 44 30 L 50 50" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>' +
+                            '<path class="reindeer-leg-a" d="M 48 30 L 62 45" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>' +
+                            '<ellipse cx="34" cy="26" rx="20" ry="11" fill="#b45309"/>' +
+                            '<circle cx="13" cy="23" r="3.8" fill="#fef3c7"/>' +
+                            '<path d="M 46 22 L 56 8" stroke="#b45309" stroke-width="9.5" stroke-linecap="round"/>' +
+                            '<ellipse cx="60" cy="10" rx="9.5" ry="6" fill="#ca8a04"/>' +
+                            '<path d="M 54 5 L 50 -7 M 50 -2 L 45 -5 M 58 4 L 61 -8 M 60 -2 L 66 -5" stroke="#fef3c7" stroke-width="1.9" fill="none" stroke-linecap="round"/>' +
+                            '<path d="M 48 18 L 60 22" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>' +
+                            '<circle cx="54" cy="20" r="2.2" fill="#fde047"/>' +
+                            '<circle cx="62" cy="9" r="1.2" fill="#1e293b"/>' +
+                            '<circle class="rudolph-nose" cx="70" cy="11" r="4" fill="#ef4444"/>' +
+                            '<circle cx="71" cy="10" r="1.3" fill="#fecaca"/>' +
+                        '</g>' +
+                    '</svg>' +
+                '</div>';
+            document.body.appendChild(santaStage);
+
+            var santaRig = document.getElementById('winter-santa-rig');
+            var sparkleGlyphs = ['✨', '⭐', '❄', '✦'];
+            var sparkleTimer = null;
+            var santaBusy = false;
+
+            function spawnSparkle() {
+                if (!santaRig || !santaBusy || document.hidden || isViewerOpen()) return;
+                var r = santaRig.getBoundingClientRect();
+                if (r.right < 0 || r.left > window.innerWidth) return;
+                var sp = document.createElement('span');
+                sp.className = 'winter-sparkle';
+                sp.textContent = sparkleGlyphs[Math.floor(Math.random() * sparkleGlyphs.length)];
+                sp.style.left = Math.round(r.left + 26 + (Math.random() - 0.5) * 34) + 'px';
+                sp.style.top = Math.round(r.top + r.height * 0.62 + (Math.random() - 0.5) * 26) + 'px';
+                sp.style.color = Math.random() < 0.55 ? '#fef08a' : '#e0f2fe';
+                santaStage.appendChild(sp);
+                setTimeout(function () { sp.remove(); }, 1600);
+            }
+
+            function launchSanta() {
+                if (!santaRig || santaBusy || document.hidden || isViewerOpen()) return;
+                santaBusy = true;
+                // Slightly vary vertical sky height each minute for delight
+                santaRig.style.top = (12 + Math.floor(Math.random() * 14)) + 'vh';
+                santaRig.classList.remove('is-flying');
+                void santaRig.offsetWidth; // restart CSS animation cleanly
+                santaRig.classList.add('is-flying');
+                clearInterval(sparkleTimer);
+                sparkleTimer = setInterval(spawnSparkle, prefersReduced ? 320 : 120);
+                setTimeout(function () {
+                    clearInterval(sparkleTimer);
+                    santaRig.classList.remove('is-flying');
+                    santaBusy = false;
+                }, prefersReduced ? 18200 : 11800);
+            }
+
+            // First joyful flyby 3.5 seconds after load, then EVERY 1 MINUTE (60,000 ms)
+            setTimeout(launchSanta, 3500);
+            setInterval(launchSanta, 60000);
+        })();
+    </script>
+</body>
+</html>
